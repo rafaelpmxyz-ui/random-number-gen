@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Random Number Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .group {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Random Number Generator</h1>
+    <button onclick="generateNumbers()">Execute</button>
+
+    <div class="group" id="groupA"></div>
+    <div class="group" id="groupB"></div>
+    <div class="group" id="groupC"></div>
+
+    <script>
+        function getRandomNumbers(min, max, count) {
+            let numbers = [];
+            while (numbers.length < count) {
+                let num = Math.floor(Math.random() * (max - min + 1)) + min;
+                if (!numbers.includes(num)) {
+                    numbers.push(num);
+                }
+            }
+            return numbers.sort((a, b) => a - b);
+        }
+
+        function generateNumbers() {
+            let groupA = getRandomNumbers(1, 34, 7);
+            let groupB = getRandomNumbers(35, 68, 7);
+            let groupC = getRandomNumbers(69, 102, 7);
+
+            document.getElementById("groupA").innerText = "Group A: " + groupA.join(", ");
+            document.getElementById("groupB").innerText = "Group B: " + groupB.join(", ");
+            document.getElementById("groupC").innerText = "Group C: " + groupC.join(", ");
+        }
+    </script>
+
+</body>
+</html>
